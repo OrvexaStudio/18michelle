@@ -451,3 +451,64 @@ h2 {
         font-size: 13px;
     }
 }
+
+/* ==============================
+   EFFETTO CIELO SBRILLUCCICANTE
+============================== */
+
+.star {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff1bd;
+
+    box-shadow:
+        0 0 4px #fff1bd,
+        0 0 8px #e8c66f,
+        0 0 14px rgba(255, 224, 150, 0.8);
+
+    animation: sparkle infinite ease-in-out;
+    pointer-events: none;
+}
+
+.big-star {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #fff8df;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 6px #fff,
+        0 0 12px #f4d98d,
+        0 0 22px #d6b45e,
+        0 0 35px rgba(214, 180, 94, 0.7);
+
+    animation: bigSparkle infinite ease-in-out;
+    pointer-events: none;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0.15;
+        transform: scale(0.5);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.7);
+    }
+}
+
+@keyframes bigSparkle {
+    0%, 100% {
+        opacity: 0.2;
+        transform: scale(0.6);
+        filter: brightness(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.8);
+        filter: brightness(1.8);
+    }
+}
