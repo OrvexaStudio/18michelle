@@ -59,22 +59,49 @@ if (noButton) {
 /* =====================================
    STELLE ANIMATE
 ===================================== */
+/* =====================================
+   STELLE ANIMATE - EFFETTO BRILLANTE
+===================================== */
 
 const starsContainer = document.getElementById("stars");
 
 if (starsContainer) {
-    const numberOfStars = 85;
+
+    // Stelline piccole e luminose
+    const numberOfStars = 220;
 
     for (let i = 0; i < numberOfStars; i++) {
-        const star = document.createElement("span");
 
+        const star = document.createElement("span");
         star.classList.add("star");
+
+        const size = Math.random() * 2.5 + 1;
+
+        star.style.left = `${Math.random() * 100}%`;
+        star.style.top = `${Math.random() * 100}%`;
+
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+
+        star.style.animationDelay = `${Math.random() * 5}s`;
+        star.style.animationDuration = `${1 + Math.random() * 3}s`;
+
+        starsContainer.appendChild(star);
+    }
+
+    // Stelle più grandi con effetto scintillante
+    const bigStars = 35;
+
+    for (let i = 0; i < bigStars; i++) {
+
+        const star = document.createElement("span");
+        star.classList.add("big-star");
 
         star.style.left = `${Math.random() * 100}%`;
         star.style.top = `${Math.random() * 100}%`;
 
         star.style.animationDelay = `${Math.random() * 4}s`;
-        star.style.animationDuration = `${2 + Math.random() * 4}s`;
+        star.style.animationDuration = `${2 + Math.random() * 3}s`;
 
         starsContainer.appendChild(star);
     }
